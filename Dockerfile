@@ -180,10 +180,6 @@ RUN sudo apt-get update && \
     sudo wget -qO /usr/local/bin/ViralMSA.py "https://github.com/niemasd/ViralMSA/releases/download/1.2.1/ViralMSA.py" && \
     sudo chmod a+x /usr/local/bin/ViralMSA.py && \
 
-    # configure VS Code (disable AI features and Workspace Trust)
-    mkdir -p /home/coder/.local/share/code-server/User && \
-    echo '{"chat.disableAIFeatures": true, "chat.commandCenter.enabled": false, "workbench.settings.showAISearchToggle": false, "workbench.secondarySideBar.defaultVisibility": "hidden", "security.workspace.trust.enabled": false}' > /home/coder/.local/share/code-server/User/settings.json && \
-
     # clean things up
     sudo apt-get autoremove --purge -y && \
     sudo rm -rf /var/lib/apt/lists/*
